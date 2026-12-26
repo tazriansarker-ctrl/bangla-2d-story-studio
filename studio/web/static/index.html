@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bangla 2D Story Studio — 9:16 Serialized AI Video Pipeline</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0f1018;
+      --panel: #171926;
+      --panel-2: #1f2233;
+      --border: rgba(255,255,255,0.09);
+      --text: #f3f4f8;
+      --muted: #9aa0b4;
+      --accent: #f59e0b;
+      --accent-2: #6366f1;
+      --ok: #22c55e;
+      --err: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', 'Noto Sans Bengali', sans-serif;
+      display: grid;
+      grid-template-columns: 290px 1fr 380px;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .col {
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .col:last-child { border-right: none; }
+    header {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .badge {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(245,158,11,0.16);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .series-item {
+      cursor: pointer;
+      transition: border-color .15s, background .15s;
+    }
+    .series-item:hover, .series-item.active {
+      border-color: var(--accent);
+      background: var(--panel-2);
+    }
+    .bn { font-family: 'Noto Sans Bengali', sans-serif; }
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: #10121c;
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-family: inherit;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+    textarea { resize: vertical; min-height: 76px; }
+    button {
+      background: var(--accent);
+      color: #14110b;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 13px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: opacity .15s, transform .1s;
+    }
+    button:hover { opacity: 0.92; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    button.secondary {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    button.indigo {
+      background: var(--accent-2);
+      color: #fff;
+    }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > * { flex: 1; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab {
+      background: var(--panel-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .tab.active { background: var(--accent); color: #14110b; border-color: var(--accent); font-weight: 700; }
+    .scene-card {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .scene-meta {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+      font-size: 11px;
+    }
+    .pill {
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.07);
+      color: var(--muted);
+    }
+    .line-box {
+      background: rgba(0,0,0,0.22);
+      border-left: 3px solid var(--accent-2);
+      padding: 8px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    .line-speaker {
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+    .phone-frame {
+      width: 260px;
+      aspect-ratio: 9 / 16;
+      background: #07070c;
+      border: 3px solid #2b2f45;
+      border-radius: 26px;
+      overflow: hidden;
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.5);
+    }
+    .phone-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .asset-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .asset-thumb {
+      background: #10121c;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px;
+      text-align: center;
+      font-size: 10px;
+      color: var(--muted);
+    }
+    .asset-thumb img {
+      width: 100%;
+      height: 72px;
+      object-fit: contain;
+      border-radius: 4px;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .status-log {
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #10121c;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      margin-top: 10px;
+      min-height: 44px;
+      white-space: pre-wrap;
+    }
+    .status-log.ok { border-color: rgba(34,197,94,0.4); color: #86efac; }
+    .status-log.err { border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+    .json-editor {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      min-height: 420px;
+    }
+  </style>
+</head>
+<body>
+  <!-- LEFT: Series Library & New Generator -->
+  <div class="col">
+    <header>
+      <h1>Bangla 2D Story Studio</h1>
+      <span class="badge">9:16 Chibi</span>
+    </header>
+    <div class="scroll">
+      <div class="card">
+        <label>Generate New 4–7 Part Series (Gemini AI)</label>
+        <textarea id="premiseInput" placeholder="e.g. An elderly mother in a rural Bangladesh village leaves behind a locked tin trunk that reveals a shocking family secret..."></textarea>
+        <div class="row">
+          <div>
+            <label>Parts</label>
+            <select id="partsInput">
+              <option value="4">4 Parts</option>
+              <option value="5" selected>5 Parts</option>
+              <option value="6">6 Parts</option>
+              <option value="7">7 Parts</option>
+            </select>
+          </div>
+          <div style="align-self:flex-end; margin-bottom:10px;">
+            <button id="genSeriesBtn" onclick="generateSeries()" style="width:100%;">Generate Script</button>
+          </div>
+        </div>
+      </div>
+
+      <label>Saved Series Projects</label>
+      <div id="seriesList"></div>
+    </div>
+  </div>
+
+  <!-- CENTER: Episode Storyboard & JSON Script Editor -->
+  <div class="col">
+    <header>
+      <div>
+        <h1 id="activeTitle" class="bn">Select a Series</h1>
+        <div id="activeSub" style="font-size:11px; color:var(--muted);">Rural Bangladeshi Dialect · Edge TTS Free</div>
+      </div>
+      <div class="row" style="flex:0 0 auto;">
+        <button class="secondary" onclick="toggleJsonMode()" id="jsonToggleBtn">Edit JSON</button>
+        <button class="indigo" onclick="saveCurrentSeries()" id="saveJsonBtn" style="display:none;">Save JSON</button>
+      </div>
+    </header>
+    <div class="scroll">
+      <div class="tabs" id="partTabs"></div>
+      <div id="storyboardView"></div>
+      <div id="jsonEditorWrap" style="display:none;">
+        <label>Full Series Blueprint JSON (edit Bangla lines, voices, moods, ambient effects)</label>
+        <textarea id="jsonEditor" class="json-editor bn"></textarea>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: 9:16 Preview, Render Controls & Drive Auto-Upload -->
+  <div class="col">
+    <header>
+      <h1>Episode Preview & Render</h1>
+      <span class="badge">≤ 2:45 · 30fps</span>
+    </header>
+    <div class="scroll">
+      <div class="phone-frame" id="phoneFrame">
+        <div style="color:var(--muted); font-size:12px; text-align:center; padding:18px;">
+          Render an episode to preview the 9:16 video here.
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row" style="margin-bottom:8px;">
+          <label style="margin:0; display:flex; align-items:center; gap:6px; color:var(--text);">
+            <input type="checkbox" id="hdToggle" style="width:auto; margin:0;" /> 1080×1920 Full HD
+          </label>
+          <label style="margin:0; display:flex; align-items:center; gap:6px; color:var(--text);">
+            <input type="checkbox" id="autoDriveToggle" style="width:auto; margin:0;" /> Auto-upload to Drive
+          </label>
+        </div>
+        <div class="row">
+          <button id="renderBtn" onclick="renderSelectedPart()">Render Selected Part</button>
+          <button class="secondary" id="uploadBtn" onclick="uploadSelectedPart()">Upload to Drive</button>
+        </div>
+        <div id="statusLog" class="status-log">Ready. Free Edge TTS + FluidSynth emotional BGM + Video-1 subtitle box active.</div>
+      </div>
+
+      <div class="card">
+        <label>Consistent Series Art Assets (Video 1 Chibi Style)</label>
+        <div id="assetGallery" class="asset-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let activeSlug = null;
+    let activeData = null;
+    let activePart = 1;
+    let jsonMode = false;
+
+    function setStatus(msg, cls = '') {
+      const el = document.getElementById('statusLog');
+      el.textContent = msg;
+      el.className = 'status-log ' + cls;
+    }
+
+    async function loadSeriesList() {
+      const res = await fetch('/api/series');
+      const data = await res.json();
+      const wrap = document.getElementById('seriesList');
+      wrap.innerHTML = '';
+      data.series.forEach(s => {
+        const div = document.createElement('div');
+        div.className = 'card series-item' + (s.slug === activeSlug ? ' active' : '');
+        div.innerHTML = `
+          <div class="bn" style="font-weight:700; font-size:14px; margin-bottom:4px;">${s.title_bn}</div>
+          <div style="font-size:12px; color:var(--muted); margin-bottom:6px;">${s.title_en} · ${s.parts} parts</div>
+          <div style="font-size:11px; color:var(--accent);">${s.rendered_files.length} rendered MP4(s)</div>
+        `;
+        div.onclick = () => selectSeries(s.slug);
+        wrap.appendChild(div);
+      });
+      if (!activeSlug && data.series.length > 0) {
+        selectSeries(data.series[0].slug);
+      }
+    }
+
+    async function selectSeries(slug) {
+      activeSlug = slug;
+      const res = await fetch(`/api/series/${slug}`);
+      activeData = await res.json();
+      const s = activeData.series;
+      document.getElementById('activeTitle').textContent = s.title_bn;
+      document.getElementById('activeSub').textContent = `${s.title_en} · ${s.episodes.length} parts · ${s.dialect_note || 'Rural Bangla'}`;
+      document.getElementById('jsonEditor').value = JSON.stringify(s, null, 2);
+
+      // Part tabs
+      const tabs = document.getElementById('partTabs');
+      tabs.innerHTML = '';
+      s.episodes.forEach(ep => {
+        const btn = document.createElement('button');
+        btn.className = 'tab bn' + (ep.part_number === activePart ? ' active' : '');
+        btn.textContent = `পর্ব ${ep.part_number}`;
+        btn.onclick = () => { activePart = ep.part_number; renderStoryboard(); updatePreview(); };
+        tabs.appendChild(btn);
+      });
+      if (!s.episodes.some(e => e.part_number === activePart) && s.episodes.length) {
+        activePart = s.episodes[0].part_number;
+      }
+      renderStoryboard();
+      renderAssets();
+      updatePreview();
+      loadSeriesList();
+    }
+
+    function renderStoryboard() {
+      if (!activeData) return;
+      document.querySelectorAll('#partTabs .tab').forEach((b, i) => {
+        b.classList.toggle('active', activeData.series.episodes[i]?.part_number === activePart);
+      });
+      const ep = activeData.series.episodes.find(e => e.part_number === activePart);
+      const wrap = document.getElementById('storyboardView');
+      if (!ep) { wrap.innerHTML = '<div style="color:var(--muted)">No scenes yet.</div>'; return; }
+      let html = `<div class="card"><div class="bn" style="font-weight:700; font-size:15px;">পর্ব ${ep.part_number}: ${ep.title_bn}</div><div style="font-size:12px; color:var(--muted); margin-top:4px;">${ep.hook_summary || ''}</div></div>`;
+      ep.scenes.forEach((sc, idx) => {
+        const linesHtml = (sc.lines || []).map(l => `
+          <div class="line-box">
+            <div class="line-speaker">${l.speaker} · ${l.emotion}</div>
+            <div class="bn">${l.text_bn}</div>
+          </div>
+        `).join('');
+        html += `
+          <div class="scene-card">
+            <div class="scene-meta">
+              <span class="pill">Scene ${idx + 1}: ${sc.id}</span>
+              <span class="pill">Shot: ${sc.shot_type}</span>
+              <span class="pill">BG: ${sc.background_id}</span>
+              <span class="pill">Mood: ${sc.mood}</span>
+              <span class="pill">FX: ${sc.ambient_effect}</span>
+            </div>
+            ${linesHtml || '<div style="font-size:12px; color:var(--muted)">Visual beat only</div>'}
+          </div>
+        `;
+      });
+      if (!ep.is_final_part) {
+        html += `<div class="card" style="border-color:rgba(245,158,11,0.35);"><div style="font-size:11px; color:var(--accent);">CLIFFHANGER OUTRO CARD</div><div class="bn" style="margin-top:4px; font-weight:700;">চলবে... · ${ep.cliffhanger_cta_bn}</div></div>`;
+      }
+      wrap.innerHTML = html;
+    }
+
+    function renderAssets() {
+      if (!activeData) return;
+      const gal = document.getElementById('assetGallery');
+      gal.innerHTML = '';
+      const addGroup = (cat, files) => {
+        files.forEach(f => {
+          const div = document.createElement('div');
+          div.className = 'asset-thumb';
+          div.innerHTML = `<img src="/api/media/${activeSlug}/assets/${cat}/${f}" /><div>${f.replace('.png','')}</div>`;
+          gal.appendChild(div);
+        });
+      };
+      addGroup('characters', activeData.assets.characters || []);
+      addGroup('backgrounds', activeData.assets.backgrounds || []);
+      addGroup('props', activeData.assets.props || []);
+    }
+
+    function updatePreview() {
+      if (!activeData) return;
+      const expected = `${activeSlug}_part${activePart}.mp4`;
+      const frame = document.getElementById('phoneFrame');
+      if ((activeData.outputs || []).includes(expected)) {
+        frame.innerHTML = `<video controls playsinline src="/api/media/${activeSlug}/output/${expected}?t=${Date.now()}"></video>`;
+      } else {
+        frame.innerHTML = `<div style="color:var(--muted); font-size:12px; text-align:center; padding:18px;">Part ${activePart} not rendered yet.<br/>Click "Render Selected Part" below.</div>`;
+      }
+    }
+
+    function toggleJsonMode() {
+      jsonMode = !jsonMode;
+      document.getElementById('storyboardView').style.display = jsonMode ? 'none' : 'block';
+      document.getElementById('jsonEditorWrap').style.display = jsonMode ? 'block' : 'none';
+      document.getElementById('saveJsonBtn').style.display = jsonMode ? 'inline-block' : 'none';
+      document.getElementById('jsonToggleBtn').textContent = jsonMode ? 'View Storyboard' : 'Edit JSON';
+    }
+
+    async function saveCurrentSeries() {
+      try {
+        const parsed = JSON.parse(document.getElementById('jsonEditor').value);
+        const res = await fetch(`/api/series/${activeSlug}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(parsed)
+        });
+        if (!res.ok) throw new Error(await res.text());
+        setStatus('Series JSON saved cleanly.', 'ok');
+        selectSeries(activeSlug);
+      } catch (e) {
+        setStatus('JSON save error: ' + e.message, 'err');
+      }
+    }
+
+    async function generateSeries() {
+      const premise = document.getElementById('premiseInput').value.trim();
+      if (!premise) return setStatus('Enter a story premise first.', 'err');
+      const parts = parseInt(document.getElementById('partsInput').value, 10);
+      setStatus('Generating serialized rural Bangla story with Gemini...');
+      try {
+        const res = await fetch('/api/series/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ premise, parts })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Generation failed');
+        setStatus(`Created series: ${data.series.title_bn}`, 'ok');
+        await loadSeriesList();
+        selectSeries(data.series.slug);
+      } catch (e) {
+        setStatus('Gemini error: ' + e.message, 'err');
+      }
+    }
+
+    async function renderSelectedPart() {
+      if (!activeSlug) return;
+      const hd = document.getElementById('hdToggle').checked;
+      const upload = document.getElementById('autoDriveToggle').checked;
+      document.getElementById('renderBtn').disabled = true;
+      setStatus(`Rendering ${activeSlug} Part ${activePart} (Edge TTS + BGM/SFX + 2D animation)...`);
+      try {
+        const res = await fetch(`/api/series/${activeSlug}/render`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ part_number: activePart, hd, upload_to_drive: upload })
+        });
+        const { job_id } = await res.json();
+        const timer = setInterval(async () => {
+          const jr = await fetch(`/api/jobs/${job_id}`);
+          const jd = await jr.json();
+          if (jd.status === 'done') {
+            clearInterval(timer);
+            document.getElementById('renderBtn').disabled = false;
+            const driveMsg = jd.result?.drive?.url ? `\nDrive: ${jd.result.drive.url}` : '';
+            setStatus(`Render complete: ${jd.result.mp4_path}${driveMsg}`, 'ok');
+            selectSeries(activeSlug);
+          } else if (jd.status === 'error') {
+            clearInterval(timer);
+            document.getElementById('renderBtn').disabled = false;
+            setStatus('Render failed: ' + jd.error, 'err');
+          }
+        }, 1500);
+      } catch (e) {
+        document.getElementById('renderBtn').disabled = false;
+        setStatus('Render error: ' + e.message, 'err');
+      }
+    }
+
+    async function uploadSelectedPart() {
+      if (!activeSlug) return;
+      setStatus(`Uploading Part ${activePart} to Google Drive...`);
+      try {
+        const res = await fetch(`/api/series/${activeSlug}/upload`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ part_number: activePart })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Upload failed');
+        setStatus(`Uploaded to Drive!\n${data.drive.url}`, 'ok');
+      } catch (e) {
+        setStatus('Drive upload error: ' + e.message, 'err');
+      }
+    }
+
+    loadSeriesList();
+  </script>
+</body>
+</html>

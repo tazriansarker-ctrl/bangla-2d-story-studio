@@ -1,0 +1,520 @@
+{
+  "slug": "mayer_tiner_baksho",
+  "title_bn": "মায়ের ভাঙা টিনের বাক্স",
+  "title_en": "The Mother's Broken Tin Box",
+  "premise": "Seven days after their mother's passing in rural Bangladesh, greedy siblings toss her rusty red tin trunk into the rain while dividing her property—until younger daughter Rahima opens it at midnight and uncovers an 18-year-old land deed bearing a stranger's name.",
+  "dialect_note": "Authentic rural Bangladeshi Bangla (কইরা, আছিলো, হইতো, আম্মা/আব্বা, মাইয়া/পোলা, কইলো, আমাগো)",
+  "narrator_voice_profile": "narrator_female",
+  "width": 720,
+  "height": 1280,
+  "fps": 30,
+  "characters": [
+    {
+      "id": "rahima",
+      "name_bn": "রাহিমা",
+      "role": "Kind younger married daughter and narrator",
+      "voice_profile": "young_woman",
+      "appearance_prompt": "Cute Bangladeshi village woman in her late 20s wearing a soft teal-blue cotton saree draped modestly over her head as a ghomta, warm brown skin, gentle expressive dark eyes",
+      "emotions": ["neutral", "sad", "shocked"]
+    },
+    {
+      "id": "amma",
+      "name_bn": "আম্মা (হালিমা)",
+      "role": "Frail, loving elderly rural mother",
+      "voice_profile": "elderly_mother",
+      "appearance_prompt": "Sweet frail elderly Bangladeshi grandmother in her late 60s wearing a faded cream cotton saree with a maroon border draped over silver hair, warm kind eyes, gentle loving face",
+      "emotions": ["neutral"]
+    },
+    {
+      "id": "boro_bhai",
+      "name_bn": "বড় ভাই (কামাল)",
+      "role": "Cold, greedy elder brother",
+      "voice_profile": "stern_brother",
+      "appearance_prompt": "Stern Bangladeshi village man in his late 30s with a short neat mustache, wearing a light beige striped panjabi and blue checkered lungi, furrowed cold eyebrows, arms crossed",
+      "emotions": ["neutral"]
+    },
+    {
+      "id": "boro_bhabi",
+      "name_bn": "বড় ভাবি (নাসিমা)",
+      "role": "Sharp-tongued, haughty sister-in-law",
+      "voice_profile": "sharp_bhabi",
+      "appearance_prompt": "Haughty Bangladeshi village woman in her mid 30s wearing a bright crimson red cotton saree with gold border and gold bangles, sharp raised eyebrows, pointing dismissively",
+      "emotions": ["neutral"]
+    }
+  ],
+  "backgrounds": [
+    {
+      "id": "bg_courtyard_rain",
+      "name": "Rainy Village Courtyard",
+      "prompt": "Rural Bangladeshi village mud courtyard in gloomy monsoon rain, corrugated tin-roof house, banana trees, wet clay ground, cozy muted slate-warm twilight sky",
+      "default_blur": 6.5,
+      "tint": "rain_cool"
+    },
+    {
+      "id": "bg_amma_room",
+      "name": "Amma's Village Room",
+      "prompt": "Warm nostalgic rural Bangladeshi mud-and-tin bedroom interior, simple wooden chowki bed with colorful hand-stitched kantha quilt, small grilled window with soft golden afternoon sun",
+      "default_blur": 6.0,
+      "tint": "warm_flashback"
+    },
+    {
+      "id": "bg_verandah_night",
+      "name": "Lantern-Lit Night Verandah",
+      "prompt": "Quiet dim rural Bangladeshi house verandah at night illuminated by a warm glowing kerosene kupi lamp on a woven mat, dark wooden pillar, monsoon night outside",
+      "default_blur": 5.5,
+      "tint": "night_blue"
+    }
+  ],
+  "props": [
+    {
+      "id": "prop_tin_box",
+      "name": "Amma's Rusty Red Tin Box",
+      "prompt": "Old rusty red Bangladeshi metal tin trunk box with an aged brass padlock and gentle rain mud splashes",
+      "overlay_text_bn": ""
+    },
+    {
+      "id": "prop_deed_photo",
+      "name": "18-Year-Old Land Deed & Torn Boy Photo",
+      "prompt": "Aged yellowed Bangladeshi paper land deed tied with red thread next to a faded small torn vintage photo of a little village boy",
+      "overlay_text_bn": "জমির দলিল — ২০০৮"
+    }
+  ],
+  "episodes": [
+    {
+      "part_number": 1,
+      "total_parts": 5,
+      "title_bn": "বৃষ্টিতে ফালাইয়া দেওয়া সেই টিনের বাক্স",
+      "hook_summary": "Seven days after Amma dies, Boro Bhai & Bhabi divide her things and throw her treasured red tin trunk into the rain—until Rahima opens it at midnight and finds a shocking deed.",
+      "cliffhanger_cta_bn": "পরের পর্ব দেখতে পেজটি ফলো করুন",
+      "is_final_part": false,
+      "scenes": [
+        {
+          "id": "p1_s1_hook",
+          "background_id": "bg_courtyard_rain",
+          "shot_type": "prop_cutaway",
+          "characters": [],
+          "prop_id": "prop_tin_box",
+          "camera_motion": "zoom_in",
+          "mood": "tense_drama",
+          "ambient_effect": "rain",
+          "sfx": ["rain", "plate_clink"],
+          "hold_after": 0.4,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "আম্মা মারা যাওনের সাত দিনও হয় নাই, বড় ভাবি আম্মার লাল টিনের বাক্সডা বৃষ্টির কাদায় ছুইড়া ফালাইলো।",
+              "emotion": "sad",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "boro_bhabi",
+              "text_bn": "এই ভাঙা টিনের জঞ্জাল ঘরের মইধ্যে রাইখা জায়গা নষ্ট করনের দরকার নাই!",
+              "emotion": "angry",
+              "pause_after": 0.35
+            }
+          ]
+        },
+        {
+          "id": "p1_s2_siblings",
+          "background_id": "bg_courtyard_rain",
+          "shot_type": "two_shot",
+          "characters": [
+            {"id": "boro_bhai", "emotion": "neutral", "position": "left", "scale": 1.0},
+            {"id": "boro_bhabi", "emotion": "neutral", "position": "right", "scale": 1.0}
+          ],
+          "prop_id": "",
+          "camera_motion": "pan_right",
+          "mood": "tense_drama",
+          "ambient_effect": "rain",
+          "sfx": ["rain"],
+          "hold_after": 0.3,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "সাতদিনের মিলাদের ভাত শেষ হইতেই ঘরে হিসাব বসলো।",
+              "emotion": "sad",
+              "pause_after": 0.3
+            },
+            {
+              "speaker": "narrator",
+              "text_bn": "আম্মার নাকের ফুল, কাঁসার থালা, ভিটার জমি সব ভাগ হইয়া গেলো।",
+              "emotion": "sad",
+              "pause_after": 0.3
+            },
+            {
+              "speaker": "boro_bhai",
+              "text_bn": "রাহিমা, শ্বশুরবাড়ির মানুষ হইয়া বাপের ভিটায় ভাগ খুঁজতে আইসো না।",
+              "emotion": "angry",
+              "pause_after": 0.35
+            }
+          ]
+        },
+        {
+          "id": "p1_s3_rahima_hurt",
+          "background_id": "bg_courtyard_rain",
+          "shot_type": "character",
+          "characters": [
+            {"id": "rahima", "emotion": "sad", "position": "center", "scale": 1.03, "crying": true, "is_protagonist": true}
+          ],
+          "prop_id": "",
+          "camera_motion": "zoom_in",
+          "mood": "sad_piano",
+          "ambient_effect": "rain",
+          "sfx": ["rain"],
+          "hold_after": 0.35,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "আমি একটা কথাও কইতে পারলাম না। খালি বুকের ভিতরটা কেমন যেন ছিঁইড়া যাইতেছিলো।",
+              "emotion": "crying",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "boro_bhabi",
+              "text_bn": "বেশি মায়া লাগলে ওই জং ধরা বাক্সডা নিয়া যাও, ওইডাই তোমার ভাগে!",
+              "emotion": "angry",
+              "pause_after": 0.35
+            }
+          ]
+        },
+        {
+          "id": "p1_s4_flashback_amma",
+          "background_id": "bg_amma_room",
+          "shot_type": "character",
+          "characters": [
+            {"id": "amma", "emotion": "neutral", "position": "center", "scale": 1.02, "is_protagonist": true}
+          ],
+          "prop_id": "",
+          "camera_motion": "zoom_out",
+          "mood": "nostalgic_village",
+          "ambient_effect": "sepia_flashback",
+          "sfx": ["whoosh"],
+          "hold_after": 0.4,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "বাইশটা বছর ধইরা আম্মা ওই লাল বাক্সডা নিজের চৌকির নিচে লুকাইয়া রাখতো।",
+              "emotion": "sad",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "narrator",
+              "text_bn": "কেউ ছুঁইতে গেলেই আম্মা হাসতে হাসতে কইতো—",
+              "emotion": "neutral",
+              "pause_after": 0.25
+            },
+            {
+              "speaker": "amma",
+              "text_bn": "মারে রাহিমা, এইডা তোর আব্বার আমানত। সময় হইলে তুই নিজেই দেখবি।",
+              "emotion": "happy",
+              "pause_after": 0.45
+            }
+          ]
+        },
+        {
+          "id": "p1_s5_pickup_box",
+          "background_id": "bg_courtyard_rain",
+          "shot_type": "character",
+          "characters": [
+            {"id": "rahima", "emotion": "sad", "position": "center", "scale": 1.0, "crying": true, "is_protagonist": true}
+          ],
+          "prop_id": "",
+          "camera_motion": "pan_left",
+          "mood": "sad_piano",
+          "ambient_effect": "rain",
+          "sfx": ["rain", "footsteps"],
+          "hold_after": 0.35,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "সন্ধ্যার বৃষ্টিতে ভিজতে ভিজতে আমি আম্মার সেই ভারী বাক্সডা কোলে তুইলা নিলাম।",
+              "emotion": "sad",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "narrator",
+              "text_bn": "বড় ভাই একবারও পিছে ফিরা তাকাইলো না।",
+              "emotion": "sad",
+              "pause_after": 0.4
+            }
+          ]
+        },
+        {
+          "id": "p1_s6_midnight_open",
+          "background_id": "bg_verandah_night",
+          "shot_type": "prop_cutaway",
+          "characters": [],
+          "prop_id": "prop_tin_box",
+          "camera_motion": "zoom_in",
+          "mood": "tense_drama",
+          "ambient_effect": "lantern_glow",
+          "sfx": ["night_crickets", "door_creak"],
+          "hold_after": 0.4,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "রাইত তখন দুইটা। পুরা বাড়ি ঘুমায়া পড়ছে। কুপি বাতির আলোতে আমি জং ধরা তালাডা ভাঙলাম।",
+              "emotion": "neutral",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "narrator",
+              "text_bn": "ভাবছিলাম, ভিতরে হয়তো আম্মার পুরান শাড়ি আর পানের কৌটা থাকবো।",
+              "emotion": "sad",
+              "pause_after": 0.35
+            }
+          ]
+        },
+        {
+          "id": "p1_s7_deed_reveal",
+          "background_id": "bg_verandah_night",
+          "shot_type": "prop_cutaway",
+          "characters": [],
+          "prop_id": "prop_deed_photo",
+          "camera_motion": "zoom_in",
+          "mood": "cliffhanger_sting",
+          "ambient_effect": "lantern_glow",
+          "sfx": ["heartbeat", "night_crickets"],
+          "hold_after": 0.45,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "কিন্তু নীল শাড়ির ভাঁজের নিচে পাইলাম আঠারো বছর আগের একটা কোর্টের সিল মারা জমির দলিল!",
+              "emotion": "shocked",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "narrator",
+              "text_bn": "আর তার লগে এক ছোট্ট ছেলের ছেঁড়া ছবি, যারে আমি জীবনেও দেখি নাই!",
+              "emotion": "shocked",
+              "pause_after": 0.4
+            }
+          ]
+        },
+        {
+          "id": "p1_s8_cliffhanger",
+          "background_id": "bg_verandah_night",
+          "shot_type": "character",
+          "characters": [
+            {"id": "rahima", "emotion": "shocked", "position": "center", "scale": 1.05, "is_protagonist": true}
+          ],
+          "prop_id": "",
+          "camera_motion": "zoom_in",
+          "mood": "cliffhanger_sting",
+          "ambient_effect": "lantern_glow",
+          "sfx": ["heartbeat"],
+          "hold_after": 0.55,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "আমার হাত থরথর কইরা কাঁপতাছিলো। কারণ পুরো ভিটার দলিলে যেই নামডা লেখা আছিলো...",
+              "emotion": "shocked",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "narrator",
+              "text_bn": "সেইডা আমার বড় ভাইয়ের না, আমাগো কারোরই না!",
+              "emotion": "shocked",
+              "pause_after": 0.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 2,
+      "total_parts": 5,
+      "title_bn": "দলিলে লেখা অচেনা নাম",
+      "hook_summary": "Rahima reads the faded notebook tucked inside the tin box and discovers the name 'Sajib'—the son her parents quietly raised after a river flood.",
+      "cliffhanger_cta_bn": "পরের পর্ব দেখতে পেজটি ফলো করুন",
+      "is_final_part": false,
+      "scenes": [
+        {
+          "id": "p2_s1",
+          "background_id": "bg_verandah_night",
+          "shot_type": "prop_cutaway",
+          "characters": [],
+          "prop_id": "prop_deed_photo",
+          "camera_motion": "zoom_in",
+          "mood": "tense_drama",
+          "ambient_effect": "lantern_glow",
+          "sfx": ["night_crickets"],
+          "hold_after": 0.4,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "দলিলে লেখা নামডা পইড়া আমার মাথা ঘুইরা গেলো—মোহাম্মদ সজীব মিয়া।",
+              "emotion": "shocked",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "narrator",
+              "text_bn": "আমাগো বংশে সজীব নামে তো কেউ কোনোদিন আছিলো না!",
+              "emotion": "shocked",
+              "pause_after": 0.4
+            }
+          ]
+        },
+        {
+          "id": "p2_s2",
+          "background_id": "bg_amma_room",
+          "shot_type": "character",
+          "characters": [
+            {"id": "amma", "emotion": "neutral", "position": "center", "scale": 1.0}
+          ],
+          "prop_id": "",
+          "camera_motion": "zoom_out",
+          "mood": "sad_piano",
+          "ambient_effect": "sepia_flashback",
+          "sfx": ["whoosh"],
+          "hold_after": 0.4,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "বাক্সের তলায় আম্মার হাতে লেখা একটা চিঠি পাইলাম। পাতায় পাতায় চোখের পানির দাগ।",
+              "emotion": "sad",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "amma",
+              "text_bn": "রাহিমা মা, আঠাশি সালের বন্যার পর এই ভিটা আমরা বাঁচাইতে পারতাম না—যদি না একটা মানুষ নিজের সব বেইচা আমাগো ঋণ শোধ করতো।",
+              "emotion": "sad",
+              "pause_after": 0.45
+            }
+          ]
+        },
+        {
+          "id": "p2_s3",
+          "background_id": "bg_verandah_night",
+          "shot_type": "character",
+          "characters": [
+            {"id": "rahima", "emotion": "shocked", "position": "center", "scale": 1.04}
+          ],
+          "prop_id": "",
+          "camera_motion": "zoom_in",
+          "mood": "cliffhanger_sting",
+          "ambient_effect": "lantern_glow",
+          "sfx": ["heartbeat"],
+          "hold_after": 0.5,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "চিঠির শেষ লাইনডা পড়তেই দরজায় জোরে ধাক্কা পড়লো। বাইরে দাঁড়াইয়া আছিলো আমার বড় ভাই!",
+              "emotion": "shocked",
+              "pause_after": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 3,
+      "total_parts": 5,
+      "title_bn": "বড় ভাইয়ের গোপন ভয়",
+      "hook_summary": "Boro Bhai tries to snatch the tin box back, revealing he had secretly known about the debt all along and wanted to sell the homestead before Sajib's family arrived.",
+      "cliffhanger_cta_bn": "পরের পর্ব দেখতে পেজটি ফলো করুন",
+      "is_final_part": false,
+      "scenes": [
+        {
+          "id": "p3_s1",
+          "background_id": "bg_verandah_night",
+          "shot_type": "two_shot",
+          "characters": [
+            {"id": "boro_bhai", "emotion": "neutral", "position": "left", "scale": 1.0},
+            {"id": "rahima", "emotion": "shocked", "position": "right", "scale": 1.0}
+          ],
+          "prop_id": "",
+          "camera_motion": "zoom_in",
+          "mood": "tense_drama",
+          "ambient_effect": "lantern_glow",
+          "sfx": ["door_creak"],
+          "hold_after": 0.45,
+          "lines": [
+            {
+              "speaker": "boro_bhai",
+              "text_bn": "রাহিমা, বাক্সের কাগজগুলা আমার হাতে দে! তুই কিছু জানস না!",
+              "emotion": "angry",
+              "pause_after": 0.35
+            },
+            {
+              "speaker": "narrator",
+              "text_bn": "সেই রাইতে প্রথমবার আমি বড় ভাইয়ের চোখে লোভ না, ভয় দেখলাম।",
+              "emotion": "sad",
+              "pause_after": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 4,
+      "total_parts": 5,
+      "title_bn": "উঠানে অচেনা মেহমান",
+      "hook_summary": "The next morning, a grown man arrives at the village courtyard—the boy from the torn photo, now a doctor—just as Boro Bhai brings a land broker to sell the house.",
+      "cliffhanger_cta_bn": "শেষ পর্ব দেখতে পেজটি ফলো করুন",
+      "is_final_part": false,
+      "scenes": [
+        {
+          "id": "p4_s1",
+          "background_id": "bg_courtyard_rain",
+          "shot_type": "character",
+          "characters": [
+            {"id": "rahima", "emotion": "shocked", "position": "center", "scale": 1.02}
+          ],
+          "prop_id": "",
+          "camera_motion": "zoom_in",
+          "mood": "cliffhanger_sting",
+          "ambient_effect": "fog",
+          "sfx": ["footsteps", "heartbeat"],
+          "hold_after": 0.5,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "পরদিন সকালেই দালাল নিয়া বড় ভাই উঠানে নামলো। ঠিক তখনই গেটে দাঁড়াইয়া একজন মানুষ কইলো—খালাম্মা কি ঘরে আছেন?",
+              "emotion": "shocked",
+              "pause_after": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "part_number": 5,
+      "total_parts": 5,
+      "title_bn": "মায়ের শেষ আমানত",
+      "hook_summary": "Sajib reveals Amma's true sacrifice—he came not to take the house, but to honor Amma's final wish and hand Rahima the dignity her brothers denied her.",
+      "cliffhanger_cta_bn": "গল্পটা কেমন লাগলো কমেন্টে জানাইয়েন",
+      "is_final_part": true,
+      "scenes": [
+        {
+          "id": "p5_s1",
+          "background_id": "bg_amma_room",
+          "shot_type": "character",
+          "characters": [
+            {"id": "rahima", "emotion": "sad", "position": "center", "scale": 1.02, "crying": true}
+          ],
+          "prop_id": "",
+          "camera_motion": "zoom_out",
+          "mood": "sad_piano",
+          "ambient_effect": "none",
+          "sfx": ["whoosh"],
+          "hold_after": 0.5,
+          "lines": [
+            {
+              "speaker": "narrator",
+              "text_bn": "সেইদিন বুঝলাম, মা-বাপ কিছু লুকায় নিজের লাইগা না—সন্তানের মাথা উঁচু রাখতে লুকায়।",
+              "emotion": "crying",
+              "pause_after": 0.4
+            },
+            {
+              "speaker": "narrator",
+              "text_bn": "আপনার মায়ের এমন কোনো স্মৃতি আছে? কমেন্টে লেইখা যান।",
+              "emotion": "sad",
+              "pause_after": 0.5
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
